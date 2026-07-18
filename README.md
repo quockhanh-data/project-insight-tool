@@ -1,42 +1,57 @@
 # Project Insight Tool
 
-A lightweight command-line tool for quickly understanding a project folder. It scans files, detects the likely tech stack, counts source lines, finds TODO notes, and creates a clean Markdown report.
+A Python CLI for reviewing a project folder before deeper work. It scans files, detects tech-stack signals, checks basic project health, finds TODO notes, flags possible secrets, and exports a Markdown or JSON report.
 
-## Why I Built This
+## Highlights
 
-When joining a new coursework or group project, the first task is often understanding what is inside the repository. This tool gives a quick project overview before deeper analysis.
+- Detects Python, JavaScript, React, Flutter, Firebase, Supabase, SQL, web, and config signals.
+- Counts files, folders, source lines, blank lines, comment lines, text files, and binary files.
+- Finds README files, tests, dependency files, TODO/FIXME/HACK notes, and large files.
+- Flags simple project risks such as missing tests, missing README, possible secrets, and binary-heavy repos.
+- Exports Markdown for reports or JSON for automation.
+- Uses only the Python standard library.
 
-## Features
-
-- Detects common stacks such as Python, JavaScript, React, Flutter, Firebase, SQL, and web projects.
-- Counts files, folders, source lines, and top file types.
-- Finds dependency/config files such as `package.json`, `pubspec.yaml`, `requirements.txt`, and `firebase.json`.
-- Collects TODO/FIXME notes for follow-up.
-- Exports a Markdown report.
-
-## Usage
+## Quick Start
 
 ```bash
-python project_insight.py path/to/project
+python project_insight.py examples/sample_project
 ```
 
-Save a report:
+Write a Markdown report:
 
 ```bash
 python project_insight.py path/to/project --output project_report.md
 ```
 
-## Example Output
+Write JSON:
 
-```md
-# Project Insight Report
+```bash
+python project_insight.py path/to/project --json --output project_report.json
+```
 
-- Files scanned: 128
-- Source lines: 9,842
-- Detected stack: Flutter, Dart, Firebase
-- Top file types: .dart, .yaml, .json
+## Install As A CLI
+
+```bash
+python -m pip install -e .
+project-insight examples/sample_project
+```
+
+## Example Report Sections
+
+- Summary
+- Project Health
+- Top File Types
+- Dependency And Config Files
+- Key Files
+- Notes To Review
+- Possible Secrets
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## Portfolio Note
 
-This is one of my personal analysis tools for reviewing projects faster and communicating project structure more clearly.
+I built this tool to make project review faster when joining coursework, group projects, or codebases that need quick documentation.

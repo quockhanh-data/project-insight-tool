@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-insight-tool"
+version = "1.0.0"
+description = "Scan a project folder and generate a Markdown insight report."
+requires-python = ">=3.11"
+
+[project.scripts]
+project-insight = "project_insight:main"
+
+[tool.setuptools]
+py-modules = ["project_insight"]
